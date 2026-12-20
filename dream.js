@@ -16,6 +16,9 @@
  *
  * 用法见 README.md。这个文件不依赖任何库，也不自己发请求：请求由宿主页面来发，
  * 这里只给出要带上的工具、提示词，和收到工具调用以后怎么办。
+ *
+ * Copyright (C) 2026 aphasayaka-del
+ * 以 GNU General Public License v3.0（GPL-3.0）发布，不提供任何担保。全文见 LICENSE。
  */
 (function (root) {
 'use strict';
