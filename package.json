@@ -1,0 +1,14 @@
+{
+  "name": "xiaochuang-dream",
+  "version": "0.1.0",
+  "description": "小窗的“做梦”：让聊天页面里的模型醒来时先做一个梦、画一张 SVG，再开口说话",
+  "private": true,
+  "scripts": {
+    "test": "node test/smoke.js",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^31.0.0"
+  }
+}

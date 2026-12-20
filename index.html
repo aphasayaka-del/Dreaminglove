@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>做梦 · xiaochuang-dream</title>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="dream.css">
+</head>
+<body>
+<!--
+  这是一个最小的聊天页面，只为了让“做梦”能单独跑起来：
+  填 key、聊天、存对话、收起旧对话。做梦功能本身全在 dream.js / dream.css 里。
+-->
+<div class="app">
+  <header class="bar">
+    <h1>做梦<small>xiaochuang-dream</small></h1>
+    <button id="bookBtn" class="btn" type="button" aria-haspopup="dialog">梦册</button>
+    <button id="newBtn" class="btn" type="button">新对话</button>
+    <button id="setBtn" class="btn" type="button" aria-haspopup="dialog">设置</button>
+  </header>
+
+  <main id="scroll" class="scroll">
+    <div id="empty" class="empty">
+      <div id="emptyKey" class="empty-key">
+        <h2>先填入你的 key</h2>
+        <p>把 Anthropic API key 填进设置就能开始聊天。它只保存在这台设备的这个浏览器里。</p>
+        <button id="emptyBtn" class="btn primary" type="button">打开设置</button>
+        <button type="button" id="dzTrial" aria-haspopup="dialog">去造梦</button>
+      </div>
+      <p id="emptyHint" class="empty-hint" hidden>说点什么吧。<br>聊过几句、隔上一阵子再回来，它会先醒过来，带着一个梦。</p>
+    </div>
+    <div id="list" class="list" hidden></div>
+  </main>
+
+  <!-- “它还睡着 · 造个梦 · 唤醒”那一条由 dream.js 放进这个表单的最前面 -->
+  <form id="composer" class="composer">
+    <div class="row">
+      <textarea id="input" rows="1" placeholder="说点什么…" aria-label="输入消息" enterkeyhint="send"></textarea>
+      <button id="sendBtn" class="btn primary" type="submit">发送</button>
+    </div>
+  </form>
+</div>
+
+<dialog id="veil" class="sheet" aria-labelledby="setTitle">
+  <form method="dialog" class="sheet-head">
+    <h2 id="setTitle">设置</h2>
+    <button class="btn" type="submit">完成</button>
+  </form>
+  <div class="sheet-body">
+    <p id="setStatus" class="set-status" role="status" hidden></p>
+
+    <div class="field">
+      <label for="keyInput">Anthropic API key</label>
+      <input id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+      <p class="hint">只保存在这台设备的这个浏览器里（localStorage），请求从你的浏览器直接发到下面的接口地址，不经过别的服务器。</p>
+    </div>
+    <div class="field">
+      <label for="baseInput">接口地址</label>
+      <input id="baseInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.anthropic.com">
+    </div>
+    <div class="field two">
+      <div>
+        <label for="modelInput">模型</label>
+        <input id="modelInput" type="text" list="modelList" autocomplete="off" spellcheck="false">
+        <datalist id="modelList">
+          <option value="claude-opus-5-5">
+          <option value="claude-sonnet-5-5">
+          <option value="claude-haiku-5-5">
+        </datalist>
+      </div>
+      <div>
+        <label for="maxInput">单次回答长度上限</label>
+        <input id="maxInput" type="number" min="1024" step="1024" inputmode="numeric">
+      </div>
+    </div>
+    <div class="field">
+      <label for="sysInput">系统提示词（可以不填）</label>
+      <textarea id="sysInput" rows="3" placeholder="想让它是什么样子，写在这里。"></textarea>
+    </div>
+
+    <!-- 做梦的几行设置由 dream.js 放进这里 -->
+    <div class="field" id="dreamSettings"></div>
+
+    <div class="field">
+      <label>试一试</label>
+      <button id="skipBtn" class="btn" type="button">假装已经过了 7 小时</button>
+      <p class="hint">把这段对话的时间往前拨 7 小时，不用真的等。先聊上几句再按：设成“自己醒”它会马上醒来做梦，设成“等我按唤醒”输入框上面会出现“它还睡着”。</p>
+    </div>
+    <div class="field">
+      <button id="wipeBtn" class="btn danger" type="button">清除全部数据</button>
+      <p class="hint">key、对话、收起的旧对话、梦册，都从这个浏览器里删掉。</p>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="dream.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
